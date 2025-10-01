@@ -77,3 +77,6 @@ export interface PlanAnalytics {
   churnRate: number;
   averageLifetime: number;
 }
+
+
+

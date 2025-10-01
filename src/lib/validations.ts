@@ -12,24 +12,6 @@ export const loginSchema = z.object({
     .min(8, 'Password must be at least 8 characters'),
 });
 
-export const changePasswordSchema = z.object({
-  currentPassword: z
-    .string()
-    .min(1, 'Current password is required'),
-  newPassword: z
-    .string()
-    .min(8, 'Password must be at least 8 characters')
-    .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-    .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
-    .regex(/\d/, 'Password must contain at least one number')
-    .regex(/[!@#$%^&*(),.?":{}|<>]/, 'Password must contain at least one special character'),
-  confirmPassword: z
-    .string()
-    .min(1, 'Please confirm your password'),
-}).refine((data) => data.newPassword === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ["confirmPassword"],
-});
 
 // User schemas
 export const createUserSchema = z.object({
@@ -359,6 +341,56 @@ export const maintenanceSchema = z.object({
     .optional(),
 });
 
+// Profile schemas
+export const updateProfileSchema = z.object({
+  name: z
+    .string()
+    .min(1, 'Name is required')
+    .min(2, 'Name must be at least 2 characters')
+    .max(100, 'Name must be less than 100 characters'),
+  email: z
+    .string()
+    .min(1, 'Email is required')
+    .email('Please enter a valid email address'),
+  bio: z
+    .string()
+    .max(500, 'Bio must be less than 500 characters')
+    .optional(),
+  location: z
+    .string()
+    .max(100, 'Location must be less than 100 characters')
+    .optional(),
+  phone: z
+    .string()
+    .max(20, 'Phone number must be less than 20 characters')
+    .optional(),
+  website: z
+    .string()
+    .url('Please enter a valid URL')
+    .optional()
+    .or(z.literal('')),
+});
+
+// Password change schema (matches API requirements)
+export const changePasswordSchema = z.object({
+  current_password: z
+    .string()
+    .min(1, 'Current password is required'),
+  new_password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
+    .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
+    .regex(/[0-9]/, 'Password must contain at least one number')
+    .regex(/[^A-Za-z0-9]/, 'Password must contain at least one special character'),
+  new_password_confirmation: z
+    .string()
+    .min(1, 'Password confirmation is required'),
+}).refine((data) => data.new_password === data.new_password_confirmation, {
+  message: "Passwords don't match",
+  path: ["new_password_confirmation"],
+});
+
 // Type exports
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
@@ -375,3 +407,4 @@ export type PaginationFormData = z.infer<typeof paginationSchema>;
 export type SearchFormData = z.infer<typeof searchSchema>;
 export type ExportFormData = z.infer<typeof exportSchema>;
 export type MaintenanceFormData = z.infer<typeof maintenanceSchema>;
+export type UpdateProfileFormData = z.infer<typeof updateProfileSchema>;

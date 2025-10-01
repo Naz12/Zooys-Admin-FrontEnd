@@ -177,3 +177,6 @@ export function DeviceChart({
     </Card>
   );
 }
+
+
+

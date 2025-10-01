@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
 export interface HeaderProps {
   className?: string;
@@ -35,6 +36,7 @@ export interface HeaderProps {
 export function Header({ className, onMenuToggle, isMenuOpen }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const { admin, logout } = useAuth();
+  const router = useRouter();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -161,11 +163,11 @@ export function Header({ className, onMenuToggle, isMenuOpen }: HeaderProps) {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => router.push('/profile')}>
               <User className="mr-2 h-4 w-4" />
               <span>Profile</span>
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => router.push('/settings')}>
               <Settings className="mr-2 h-4 w-4" />
               <span>Settings</span>
             </DropdownMenuItem>
@@ -180,3 +182,5 @@ export function Header({ className, onMenuToggle, isMenuOpen }: HeaderProps) {
     </header>
   );
 }
+
+

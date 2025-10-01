@@ -272,3 +272,6 @@ export function QuickToolActions({ tool, onAction, loading, className }: QuickTo
     </div>
   );
 }
+
+
+

@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
 interface NavigationItem {
   title: string;
@@ -86,6 +87,7 @@ export function Sidebar({ className }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const { admin, logout } = useAuth();
+  const router = useRouter();
 
   const toggleCollapsed = () => {
     setCollapsed(!collapsed);
@@ -181,20 +183,22 @@ export function Sidebar({ className }: SidebarProps) {
             variant="ghost"
             size="sm"
             className={cn('flex-1', collapsed ? 'px-2' : 'px-3')}
-            title="Notifications"
+            title="Profile"
+            onClick={() => router.push('/profile')}
           >
-            <Bell className="h-4 w-4" />
-            {!collapsed && <span className="ml-2">Notifications</span>}
+            <User className="h-4 w-4" />
+            {!collapsed && <span className="ml-2">Profile</span>}
           </Button>
           
           <Button
             variant="ghost"
             size="sm"
             className={cn('flex-1', collapsed ? 'px-2' : 'px-3')}
-            title="Help"
+            title="Settings"
+            onClick={() => router.push('/settings')}
           >
-            <HelpCircle className="h-4 w-4" />
-            {!collapsed && <span className="ml-2">Help</span>}
+            <Settings className="h-4 w-4" />
+            {!collapsed && <span className="ml-2">Settings</span>}
           </Button>
         </div>
         
@@ -211,3 +215,5 @@ export function Sidebar({ className }: SidebarProps) {
     </div>
   );
 }
+
+
